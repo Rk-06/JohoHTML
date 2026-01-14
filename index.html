@@ -50,6 +50,7 @@
         text-align: center;
       }
       body {
+        text-decoration: none;
         margin: 0;
         padding: 0;
         background-color: #0e3e8f;
@@ -161,7 +162,10 @@
         overflow: hidden;
         transition: color 0.4s;
         border-radius: 100px;
-        font-family: "Zen Kaku Gothic New", "Noto Sans JP", sans-serif;
+        font-weight: 500;
+        font-family: zen kaku gothic new;
+        font-size: 16px;
+        letter-spacing: 0.4em;
         margin: 0 auto;
       }
       .hp-btn a::before {
@@ -200,7 +204,10 @@
         overflow: hidden;
         transition: color 0.4s;
         border-radius: 100px;
-        font-family: "Zen Kaku Gothic New", "Noto Sans JP", sans-serif;
+        font-weight: 500;
+        font-family: zen kaku gothic new;
+        font-size: 16px;
+        letter-spacing: 0.2em;
         margin: 0 auto;
       }
       .map-btn a::before {
@@ -249,6 +256,34 @@
         vertical-align: middle;
         margin-right: 1em;
         margin-bottom: 0.15em;
+      }
+
+      .reference-list {
+        margin-top: 40px;
+        padding-top: 16px;
+        border-top: 1px solid rgba(255, 255, 255, 0.25);
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 12px;
+        font-family: "Zen Kaku Gothic New", "Noto Sans JP", sans-serif;
+      }
+      .reference-list h3 {
+        margin: 0 0 4px;
+        font-size: 12px;
+        letter-spacing: 0.2em;
+        font-weight: 400;
+        color: rgba(255, 255, 255, 0.5);
+      }
+      .reference-list a {
+        margin: 0 0 8px;
+        padding-left:12px;
+        display: inline-block;
+        margin-bottom: 10px;
+        color: rgba(255, 255, 255, 0.7);
+        text-decoration: none;
+      }
+      .reference-list a:hover {
+        color: #ffffff;
+        text-decoration: underline;
       }
 
       /* --- レスポンシブ --- */
@@ -882,6 +917,22 @@
             </div>
           </div>
           <div class="card_comment">嵐山の紅葉シーズンは特におすすめです。</div>
+        </div>
+        <div class="reference-list">
+          <h3>出展(各情報)</h3>
+          <a
+            href="https://ja.kyoto.travel/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >京都市公式 京都観光Navi</a
+          >
+          <h3>アイコン素材</h3>
+          <a
+            href="https://feathericons.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >feathericons</a
+          >
         </div>
       </div>
     </div>
