@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>京都</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Noto+Sans+JP:wght@100..900&family=Zen+Kaku+Gothic+New&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      .glass-header {
+        /* 固定配置 */
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 70px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 5%;
+        z-index: 1000;
+
+        /* --- グラスモーフィズム --- */
+        background: rgba(255, 255, 255, 0.1); /* 白の半透明 */
+        backdrop-filter: blur(10px); /* 背景をぼかす */
+        -webkit-backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      }
+      .glass-header h1 {
+        color: #ffffff;
+        font-family: "Josefin Sans", "Zen Kaku Gothic New", "Noto Sans JP",
+          sans-serif;
+        font-weight: 700;
+        font-size: 32px;
+        letter-spacing: 0.3em;
+        width: 100%;
+        text-align: center;
+        margin: 0;
+      }
+      .glass-header a {
+        color: inherit;
+        text-decoration: none;
+        width: 100%;
+        text-align: center;
+      }
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #0e3e8f;
+        padding-top: 70px;
+      }
+      .wrapper {
+        max-width: 1500px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+      .main {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+      .card {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 100px;
+      }
+      .card_inner {
+        display: flex;
+        flex-direction: row-reverse;
+        align-items: flex-start;
+        justify-content: flex-start;
+      }
+      .card_img {
+        flex: 3;
+        display: flex;
+        align-items: flex-start;
+      }
+      .card_img img {
+        max-width: 800px;
+        width: 100%;
+        border-radius: 10px;
+      }
+      .card_info {
+        flex: 2;
+        max-width: 600px;
+        width: 600px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+      }
+      .card_title {
+        margin-top: 0;
+        margin-bottom: 30px;
+        color: #ffffff;
+        font-weight: lighter;
+        font-family: Noto Sans JP;
+        font-size: 60px;
+        letter-spacing: 0.3em;
+      }
+
+      .card_intro {
+        color: #fff;
+        margin: 0;
+        font-weight: 100;
+        font-family: zen kaku gothic new;
+        font-size: 20px;
+        letter-spacing: 0.4em;
+        line-height: 1.5em;
+      }
+      .card_details {
+        margin-top: 20px;
+        color: #fff;
+        font-weight: 100;
+        font-family: zen kaku gothic new;
+        font-size: 16px;
+        letter-spacing: 0.4em;
+        line-height: 1.5em;
+      }
+      .card_details ul {
+        list-style-type: none;
+        padding: 0;
+      }
+      .card_details li {
+        margin-bottom: 10px;
+      }
+      .card_buttonContainer {
+        margin-top: 30px;
+        display: flex;
+        gap: 16px;
+      }
+      .hp-btn,
+      .map-btn {
+        flex: 1;
+        max-width: 200px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .hp-btn a {
+        color: #0e3e8f;
+        font-size: 16px;
+        font-weight: bold;
+        background: #fff;
+        width: 100%;
+        height: 50px;
+        text-align: center;
+        text-decoration: none;
+        line-height: 50px;
+        border: 2px solid #ffffff;
+        position: relative;
+        z-index: 1;
+        display: block;
+        overflow: hidden;
+        transition: color 0.4s;
+        border-radius: 100px;
+        font-family: "Zen Kaku Gothic New", "Noto Sans JP", sans-serif;
+        margin: 0 auto;
+      }
+      .hp-btn a::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 120%; /* はみ出し防止 */
+        height: 100%;
+        background: #0e3e8f;
+        z-index: -1;
+        transform: translateX(-100%);
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .hp-btn a:hover {
+        color: #fff;
+        font-size: 16.5px;
+      }
+      .hp-btn a:hover::before {
+        transform: translateX(0);
+      }
+      .map-btn a {
+        color: #fff;
+        background: #0e3e8f;
+        font-size: 16px;
+        font-weight: bold;
+        width: 100%;
+        height: 50px;
+        text-align: center;
+        text-decoration: none;
+        line-height: 50px;
+        border: 2px solid #fff;
+        position: relative;
+        z-index: 1;
+        display: block;
+        overflow: hidden;
+        transition: color 0.4s;
+        border-radius: 100px;
+        font-family: "Zen Kaku Gothic New", "Noto Sans JP", sans-serif;
+        margin: 0 auto;
+      }
+      .map-btn a::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 120%; /* はみ出し防止 */
+        height: 100%;
+        background: #fff;
+        z-index: -1;
+        transform: translateX(-100%);
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .map-btn a:hover {
+        color: #0e3e8f;
+        font-size: 16.5px;
+      }
+      .map-btn a:hover::before {
+        transform: translateX(0);
+      }
+      .card_comment {
+        margin-top: 30px;
+        padding: 15px 24px;
+        background-color: #fff;
+        color: #333;
+        max-width: 500px;
+        position: relative;
+        margin-left: auto;
+        border-radius: 25px 25px 0px 25px;
+        font-weight: 500;
+        font-family: zen kaku gothic new;
+        font-size: 16px;
+        letter-spacing: 0.4em;
+        line-height: 1.5em;
+      }
+
+      ::selection {
+        background-color: #b3424a;
+        color: white;
+      }
+
+      .icon-inline {
+        width: 1.3em;
+        height: 1.3em;
+        vertical-align: middle;
+        margin-right: 1em;
+        margin-bottom: 0.15em;
+      }
+
+      /* --- レスポンシブ --- */
+      @media (max-width: 1440px) {
+        .card_inner {
+          flex-direction: column-reverse;
+          align-items: stretch;
+        }
+        .card_img {
+          justify-content: center;
+          margin-left: 0;
+          flex: none;
+        }
+        .card_info {
+          padding: 20px 0 0 0;
+          max-width: 680px;
+          width: 100%;
+        }
+        .card_img img {
+          max-width: 700px;
+          width: 100%;
+          height: auto;
+        }
+        .card_info {
+          padding: 0;
+          margin: 0;
+        }
+        .card_title {
+          font-size: 50px;
+          margin: 20px 0;
+        }
+        .hp-btn,
+        .map-btn {
+          max-width: none;
+        }
+      }
+      @media (max-width: 600px) {
+        .wrapper {
+          padding: 8px;
+        }
+        .card_title {
+          font-size: 40px;
+        }
+        .card_intro,
+        .card_details {
+          font-size: 18px;
+        }
+        .card_comment {
+          font-size: 14px;
+          padding: 15px 20px;
+        }
+        .card_buttonContainer {
+          gap: 8px;
+        }
+        .hp-btn a,
+        .map-btn a {
+          font-size: 15px;
+          height: 42px;
+          line-height: 42px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <header class="glass-header">
+        <a href="#top"><h1 class="logo">KYOTO GUIDE⠀</h1></a
+        ><!--空白文字でごまかし(絶対良くない)-->
+      </header>
+      <div class="main">
+        <div class="card">
+          <div class="card_inner">
+            <div class="card_info">
+              <h2 class="card_title">鹿苑寺金閣</h2>
+              <div class="card_description">
+                <div class="card_intro">
+                  1397年足利義満が建立。北山文化を代表する建造物である。金閣は1950年放火で焼け、再建された。<br />
+                  境内の一番の高台には、萩の違い棚と南天の床柱で有名な茶室夕佳亭（せっかてい）がある。
+                </div>
+                <div class="card_details">
+                  <ul>
+                    <li>
+                      <img
+                        src="./images/map.svg"
+                        class="icon-inline"
+                        alt="住所"
+                      />京都府京都市北区金閣寺町1
+                    </li>
+                    <li>
+                      <img
+                        src="./images/bus-stop.svg"
+                        class="icon-inline"
+                        alt="アクセス"
+                      />京都市バス 金閣寺道
+                    </li>
+                    <li>
+                      <img
+                        src="./images/clock.svg"
+                        class="icon-inline"
+                        alt="時間"
+                      />9:00~17:00
+                    </li>
+                    <li>
+                      <img
+                        src="./images/cash.svg"
+                        class="icon-inline"
+                        alt="料金"
+                      />500円
+                    </li>
+                  </ul>
+                </div>
+                <div class="card_buttonContainer">
+                  <div class="hp-btn">
+                    <a href="https://www.shokoku-ji.jp/kinkakuji/">Webサイト</a>
+                  </div>
+                  <div class="map-btn">
+                    <a href="https://maps.app.goo.gl/QyXQmaiMNXa1TtWQ8"
+                      >Google Maps</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card_img">
+              <img
+                class="card_img"
+                src="./images/kinkaku.jpg"
+                alt="鹿苑寺金閣"
+              />
+            </div>
+          </div>
+          <div class="card_comment">池に反射する金閣もまた綺麗です。</div>
+        </div>
+        <div class="card">
+          <div class="card_inner">
+            <div class="card_info">
+              <h2 class="card_title">慈照寺銀閣</h2>
+              <div class="card_description">
+                <div class="card_intro">
+                  1482年足利義政が営んだ山荘東山殿を寺に改めた。<br />
+                  庭の北にある東求堂内部に同仁斎があり、四畳半茶室の原型といわれる。<br />
+                  下段の庭園は本堂前の銀沙灘、向月台の二つの砂盛りが印象的である。
+                </div>
+                <div class="card_details">
+                  <ul>
+                    <li>
+                      <img
+                        src="./images/map.svg"
+                        class="icon-inline"
+                        alt="住所"
+                      />京都府京都市左京区銀閣寺町２
+                    </li>
+                    <li>
+                      <img
+                        src="./images/bus-stop.svg"
+                        class="icon-inline"
+                        alt="アクセス"
+                      />京都市バス 銀閣寺道
+                    </li>
+                    <li>
+                      <img
+                        src="./images/clock.svg"
+                        class="icon-inline"
+                        alt="時間"
+                      />8:30~17:00
+                    </li>
+                    <li>
+                      <img
+                        src="./images/cash.svg"
+                        class="icon-inline"
+                        alt="料金"
+                      />500円
+                    </li>
+                  </ul>
+                </div>
+                <div class="card_buttonContainer">
+                  <div class="hp-btn">
+                    <a href="https://www.shokoku-ji.jp/ginkakuji/">Webサイト</a>
+                  </div>
+                  <div class="map-btn">
+                    <a href="https://maps.app.goo.gl/fo1MTBLDVZWwS8DY9"
+                      >Google Maps</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card_img">
+              <img
+                class="card_img"
+                src="./images/ginkaku.jpg"
+                alt="慈照寺銀閣"
+              />
+            </div>
+          </div>
+          <div class="card_comment">
+            京都の町並みと歴史を眺める事ができます。
+          </div>
+        </div>
+        <div class="card">
+          <div class="card_inner">
+            <div class="card_info">
+              <h2 class="card_title">平安神宮</h2>
+              <div class="card_description">
+                <div class="card_intro">
+                  平安遷都1100年祭に市民の総社として鎮座。<br />
+                  平安京大内裏の正庁を模した応天門、大極殿など朱塗りの建築が美しい。<br />
+                  神苑は東,中,西,南の4苑にわかれ、それぞれの四季の花が見事。
+                </div>
+                <div class="card_details">
+                  <ul>
+                    <li>
+                      <img
+                        src="./images/map.svg"
+                        class="icon-inline"
+                        alt="住所"
+                      />京都府京都市左京区岡崎西天王町97
+                    </li>
+                    <li>
+                      <img
+                        src="./images/bus-stop.svg"
+                        class="icon-inline"
+                        alt="アクセス"
+                      />京都市バス 岡崎公園 美術館・平安神宮前
+                    </li>
+                    <li>
+                      <img
+                        src="./images/clock.svg"
+                        class="icon-inline"
+                        alt="時間"
+                      />6:00~18:00
+                    </li>
+                    <li>
+                      <img
+                        src="./images/cash.svg"
+                        class="icon-inline"
+                        alt="料金"
+                      />600円
+                    </li>
+                  </ul>
+                </div>
+                <div class="card_buttonContainer">
+                  <div class="hp-btn">
+                    <a href="https://www.heianjingu.or.jp/">Webサイト</a>
+                  </div>
+                  <div class="map-btn">
+                    <a href="https://maps.app.goo.gl/k8G8VMRsPnMfEWHD7"
+                      >Google Maps</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card_img">
+              <img
+                class="card_img"
+                src="./images/heianjingu.jpg"
+                alt="平安神宮"
+              />
+            </div>
+          </div>
+          <div class="card_comment">春の桜、秋の紅葉が美しい神宮です。</div>
+        </div>
+        <div class="card">
+          <div class="card_inner">
+            <div class="card_info">
+              <h2 class="card_title">京都御所</h2>
+              <div class="card_description">
+                <div class="card_intro">
+                  今の京都御所は、南北朝時代から明治時代までの約500年にわたり天皇のお住まいとして使用され、現存する建物の多くは1855年に造営されたもの。<br />
+                  紫宸殿・小御所・御学問所などの歴史的な舞台となった建物群だけでなく、風情のある庭園もあり、四季折々の風景も楽しめる。
+                </div>
+                <div class="card_details">
+                  <ul>
+                    <li>
+                      <img
+                        src="./images/map.svg"
+                        class="icon-inline"
+                        alt="住所"
+                      />京都府京都市上京区京都御苑内
+                    </li>
+                    <li>
+                      <img
+                        src="./images/bus-stop.svg"
+                        class="icon-inline"
+                        alt="アクセス"
+                      />京都市バス 烏丸今出川
+                    </li>
+                    <li>
+                      <img
+                        src="./images/clock.svg"
+                        class="icon-inline"
+                        alt="時間"
+                      />9:00~15:20
+                    </li>
+                    <li>
+                      <img
+                        src="./images/cash.svg"
+                        class="icon-inline"
+                        alt="料金"
+                      />無料
+                    </li>
+                  </ul>
+                </div>
+                <div class="card_buttonContainer">
+                  <div class="hp-btn">
+                    <a href="https://sankan.kunaicho.go.jp/guide/kyoto.html"
+                      >Webサイト</a
+                    >
+                  </div>
+                  <div class="map-btn">
+                    <a href="https://maps.app.goo.gl/E9m4D5QDjVM6raAd6"
+                      >Google Maps</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card_img">
+              <img
+                class="card_img"
+                src="./images/kyotogosho.jpg"
+                alt="京都御所"
+              />
+            </div>
+          </div>
+          <div class="card_comment">
+            広大な敷地で四季折々の自然が楽しめます。
+          </div>
+        </div>
+        <div class="card">
+          <div class="card_inner">
+            <div class="card_info">
+              <h2 class="card_title">元離宮二条城</h2>
+              <div class="card_description">
+                <div class="card_intro">
+                  1603年、徳川家康によって築城された。重厚なたたずまいの「東大手門」、二の丸御殿の正門にあたる唐門は極彩色の彫刻が有名。<br />
+                  大政奉還の表明の場となった二の丸御殿では、鴬張りの廊下や豪華な障壁画が見どころ。
+                </div>
+                <div class="card_details">
+                  <ul>
+                    <li>
+                      <img
+                        src="./images/map.svg"
+                        class="icon-inline"
+                        alt="住所"
+                      />京都府京都市中京区二条通堀川西入二条城町541
+                    </li>
+                    <li>
+                      <img
+                        src="./images/bus-stop.svg"
+                        class="icon-inline"
+                        alt="アクセス"
+                      />京都市バス 二条城前
+                    </li>
+                    <li>
+                      <img
+                        src="./images/clock.svg"
+                        class="icon-inline"
+                        alt="時間"
+                      />8:45~17:00
+                    </li>
+                    <li>
+                      <img
+                        src="./images/cash.svg"
+                        class="icon-inline"
+                        alt="料金"
+                      />800円
+                    </li>
+                  </ul>
+                </div>
+                <div class="card_buttonContainer">
+                  <div class="hp-btn">
+                    <a href="https://nijo-jocastle.city.kyoto.lg.jp/"
+                      >Webサイト</a
+                    >
+                  </div>
+                  <div class="map-btn">
+                    <a href="https://maps.app.goo.gl/gbhy9k2W5fA5f9vr5"
+                      >Google Maps</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card_img">
+              <img class="card_img" src="./images/nijoujou.jpg" alt="二条城" />
+            </div>
+          </div>
+          <div class="card_comment">
+            徳川家の名残が色々なところに残されています。
+          </div>
+        </div>
+        <div class="card">
+          <div class="card_inner">
+            <div class="card_info">
+              <h2 class="card_title">龍安寺</h2>
+              <div class="card_description">
+                <div class="card_intro">
+                  1450年細川勝元が徳大寺家の別荘を譲り受け、妙心寺の義天和尚を開山とし禅寺に改めた。<br />
+                  石庭として有名な方丈庭園は三方を築地塀に囲まれた枯山水の平庭。白砂に15個の石を配した名庭。
+                </div>
+                <div class="card_details">
+                  <ul>
+                    <li>
+                      <img
+                        src="./images/map.svg"
+                        class="icon-inline"
+                        alt="住所"
+                      />京都府京都市右京区龍安寺御陵ノ下町13
+                    </li>
+                    <li>
+                      <img
+                        src="./images/bus-stop.svg"
+                        class="icon-inline"
+                        alt="アクセス"
+                      />京都市バス 龍安寺前
+                    </li>
+                    <li>
+                      <img
+                        src="./images/clock.svg"
+                        class="icon-inline"
+                        alt="時間"
+                      />8:00~17:00
+                    </li>
+                    <li>
+                      <img
+                        src="./images/cash.svg"
+                        class="icon-inline"
+                        alt="料金"
+                      />600円
+                    </li>
+                  </ul>
+                </div>
+                <div class="card_buttonContainer">
+                  <div class="hp-btn">
+                    <a href="http://www.ryoanji.jp/smph/">Webサイト</a>
+                  </div>
+                  <div class="map-btn">
+                    <a href="https://maps.app.goo.gl/QnwS1CfFVufirWwKA"
+                      >Google Maps</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card_img">
+              <img class="card_img" src="./images/ryouanji.jpg" alt="龍安寺" />
+            </div>
+          </div>
+          <div class="card_comment">15個の石が見えるか試してみてください。</div>
+        </div>
+        <div class="card">
+          <div class="card_inner">
+            <div class="card_info">
+              <h2 class="card_title">天龍寺</h2>
+              <div class="card_description">
+                <div class="card_intro">
+                  足利尊氏が後醍醐天皇の霊を慰めるため、1339年創建。室町時代には京都五山の第一位を占めた。<br />創建以来八度にわたる大火で創建当時の壮大な面影はとどめていない。
+                </div>
+                <div class="card_details">
+                  <ul>
+                    <li>
+                      <img
+                        src="./images/map.svg"
+                        class="icon-inline"
+                        alt="住所"
+                      />京都府京都市右京区嵯峨天龍寺芒ノ馬場町68
+                    </li>
+                    <li>
+                      <img
+                        src="./images/bus-stop.svg"
+                        class="icon-inline"
+                        alt="アクセス"
+                      />京福電鉄嵐山線 嵐山駅
+                    </li>
+                    <li>
+                      <img
+                        src="./images/clock.svg"
+                        class="icon-inline"
+                        alt="時間"
+                      />8:30~17:00
+                    </li>
+                    <li>
+                      <img
+                        src="./images/cash.svg"
+                        class="icon-inline"
+                        alt="料金"
+                      />800円
+                    </li>
+                  </ul>
+                </div>
+                <div class="card_buttonContainer">
+                  <div class="hp-btn">
+                    <a href="https://www.tenryuji.com/">Webサイト</a>
+                  </div>
+                  <div class="map-btn">
+                    <a href="https://maps.app.goo.gl/XQi8pfpY1XETfB5E9"
+                      >Google Maps</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card_img">
+              <img class="card_img" src="./images/tenryuji.jpg" alt="天龍寺" />
+            </div>
+          </div>
+          <div class="card_comment">
+            庭園と嵐山の紅葉の景色が素晴らしいです。
+          </div>
+        </div>
+        <div class="card">
+          <div class="card_inner">
+            <div class="card_info">
+              <h2 class="card_title">渡月橋</h2>
+              <div class="card_description">
+                <div class="card_intro">
+                  桂川に架かる橋。<br />
+                  亀山上皇が、橋の上空を移動していく月を眺めて「くまなき月の渡るに似る」と感想を述べたことから渡月橋と名付けられた。<br />
+                  嵐山を代表する観光名所であり、春と秋を中心に多くの観光客で賑わう。<br />
+                  現在使われている橋は1934年に完成したものである。
+                </div>
+                <div class="card_details">
+                  <ul>
+                    <li>
+                      <img
+                        src="./images/map.svg"
+                        class="icon-inline"
+                        alt="住所"
+                      />京都府京都市右京区嵯峨天龍寺芒ノ馬場町１−５
+                    </li>
+                    <li>
+                      <img
+                        src="./images/bus-stop.svg"
+                        class="icon-inline"
+                        alt="アクセス"
+                      />京福電鉄嵐山線 嵐山駅
+                    </li>
+                    <li>
+                      <img
+                        src="./images/clock.svg"
+                        class="icon-inline"
+                        alt="時間"
+                      />24時間
+                    </li>
+                    <li>
+                      <img
+                        src="./images/cash.svg"
+                        class="icon-inline"
+                        alt="料金"
+                      />無料
+                    </li>
+                  </ul>
+                </div>
+                <div class="card_buttonContainer">
+                  <div class="hp-btn">
+                    <a href="https://maps.app.goo.gl/oB3LRdGnir9ZJPmQ8"
+                      >Webサイト</a
+                    >
+                  </div>
+                  <div class="map-btn">
+                    <a href="https://maps.app.goo.gl/oB3LRdGnir9ZJPmQ8"
+                      >Google Maps</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card_img">
+              <img class="card_img" src="./images/togetukyo.jpg" alt="渡月橋" />
+            </div>
+          </div>
+          <div class="card_comment">嵐山観光の定番スポットです。</div>
+        </div>
+        <div class="card">
+          <div class="card_inner">
+            <div class="card_info">
+              <h2 class="card_title">保津峡</h2>
+              <div class="card_description">
+                <div class="card_intro">
+                  京都府亀岡市から京都市右京区嵐山の渡月橋に至る保津川（桂川）の渓谷。<br />
+                  川下りや観光トロッコ列車で知られる景勝地であり、京都府立保津峡自然公園に指定されている。
+                </div>
+                <div class="card_details">
+                  <ul>
+                    <li>
+                      <img
+                        src="./images/map.svg"
+                        class="icon-inline"
+                        alt="住所"
+                      />京都府京都市西京区嵐山北松尾山
+                    </li>
+                    <li>
+                      <img
+                        src="./images/bus-stop.svg"
+                        class="icon-inline"
+                        alt="アクセス"
+                      />京都市バス 嵐山天龍寺前
+                    </li>
+                    <li>
+                      <img
+                        src="./images/clock.svg"
+                        class="icon-inline"
+                        alt="時間"
+                      />9:00~17:00
+                    </li>
+                    <li>
+                      <img
+                        src="./images/cash.svg"
+                        class="icon-inline"
+                        alt="料金"
+                      />500円
+                    </li>
+                  </ul>
+                </div>
+                <div class="card_buttonContainer">
+                  <div class="hp-btn">
+                    <a href="https://www.hozugawakudari.jp/">Webサイト</a>
+                  </div>
+                  <div class="map-btn">
+                    <a href="https://maps.app.goo.gl/rdWyGpNCbaQ31Bh68"
+                      >Google Maps</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card_img">
+              <img class="card_img" src="./images/hozukyo.jpg" alt="宝厳院" />
+            </div>
+          </div>
+          <div class="card_comment">嵐山の紅葉シーズンは特におすすめです。</div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
